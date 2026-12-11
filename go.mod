@@ -6,6 +6,7 @@ toolchain go1.27.5
 
 require (
 	github.com/labstack/echo/v4 v4.16.6
+	github.com/labstack/echo/v5 v5.4.7
 	github.com/nekomeowww/xo v1.18.1
 	github.com/samber/lo v1.53.0
 	github.com/stretchr/testify v1.12.1
