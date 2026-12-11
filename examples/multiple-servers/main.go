@@ -25,7 +25,7 @@ func NewServer1() *http.Server {
 func NewServer2() *http.Server {
 	e := echo.New()
 	e.GET("/", func(c echo.Context) error {
-		return c.JSON(http.StatusOK, map[string]interface{}{
+		return c.JSON(http.StatusOK, map[string]any{
 			"message": "Hello, World!",
 		})
 	})

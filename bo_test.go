@@ -272,24 +272,32 @@ func TestCallStartHooks(t *testing.T) {
 			Hook{
 				OnStart: func(ctx context.Context) error {
 					time.Sleep(time.Second * 2)
+
 					startHookRan[0] = true
+
 					return nil
 				},
 				OnStop: func(ctx context.Context) error {
 					time.Sleep(time.Second * 2)
+
 					stopHookRan[0] = true
+
 					return nil
 				},
 			},
 			Hook{
 				OnStart: func(ctx context.Context) error {
 					time.Sleep(time.Second * 2)
+
 					startHookRan[1] = true
+
 					return nil
 				},
 				OnStop: func(ctx context.Context) error {
 					time.Sleep(time.Second * 2)
+
 					stopHookRan[1] = true
+
 					return nil
 				},
 			},
@@ -367,6 +375,7 @@ func TestCallStopHooks(t *testing.T) {
 					mu.Lock()
 					startHookRan[0] = true
 					mu.Unlock()
+
 					return nil
 				},
 				OnStop: func(ctx context.Context) error {
@@ -374,6 +383,7 @@ func TestCallStopHooks(t *testing.T) {
 					mu.Lock()
 					stopHookRan[0] = true
 					mu.Unlock()
+
 					return nil
 				},
 			},
@@ -383,6 +393,7 @@ func TestCallStopHooks(t *testing.T) {
 					mu.Lock()
 					startHookRan[1] = true
 					mu.Unlock()
+
 					return nil
 				},
 				OnStop: func(ctx context.Context) error {
@@ -390,6 +401,7 @@ func TestCallStopHooks(t *testing.T) {
 					mu.Lock()
 					stopHookRan[1] = true
 					mu.Unlock()
+
 					return nil
 				},
 			},
@@ -422,12 +434,14 @@ func TestCallStopHooks(t *testing.T) {
 					mu.Lock()
 					startHookRan[0] = true
 					mu.Unlock()
+
 					return nil
 				},
 				OnStop: func(ctx context.Context) error {
 					mu.Lock()
 					stopHookRan[0] = true
 					mu.Unlock()
+
 					return errors.New("error")
 				},
 			},
@@ -436,12 +450,14 @@ func TestCallStopHooks(t *testing.T) {
 					mu.Lock()
 					startHookRan[1] = true
 					mu.Unlock()
+
 					return nil
 				},
 				OnStop: func(ctx context.Context) error {
 					mu.Lock()
 					stopHookRan[1] = false
 					mu.Unlock()
+
 					return nil
 				},
 			},
@@ -475,6 +491,7 @@ func TestCallStopHooks(t *testing.T) {
 					mu.Lock()
 					startHookRan[0] = true
 					mu.Unlock()
+
 					return nil
 				},
 				OnStop: func(ctx context.Context) error {
@@ -482,6 +499,7 @@ func TestCallStopHooks(t *testing.T) {
 					mu.Lock()
 					stopHookRan[0] = true
 					mu.Unlock()
+
 					return nil
 				},
 			},
@@ -490,12 +508,14 @@ func TestCallStopHooks(t *testing.T) {
 					mu.Lock()
 					startHookRan[1] = true
 					mu.Unlock()
+
 					return nil
 				},
 				OnStop: func(ctx context.Context) error {
 					mu.Lock()
 					stopHookRan[1] = false
 					mu.Unlock()
+
 					return nil
 				},
 			},
@@ -529,6 +549,7 @@ func TestCallStopHooks(t *testing.T) {
 					mu.Lock()
 					startHookRan[0] = true
 					mu.Unlock()
+
 					return nil
 				},
 				OnStop: func(ctx context.Context) error {
@@ -536,6 +557,7 @@ func TestCallStopHooks(t *testing.T) {
 					mu.Lock()
 					stopHookRan[0] = true
 					mu.Unlock()
+
 					return nil
 				},
 			},
@@ -544,12 +566,14 @@ func TestCallStopHooks(t *testing.T) {
 					mu.Lock()
 					startHookRan[1] = true
 					mu.Unlock()
+
 					return nil
 				},
 				OnStop: func(ctx context.Context) error {
 					mu.Lock()
 					stopHookRan[1] = false
 					mu.Unlock()
+
 					return nil
 				},
 			},
@@ -912,12 +936,14 @@ func TestBootkit_Stop(t *testing.T) {
 					startCalled = true
 					mu.Unlock()
 					time.Sleep(time.Second * 2)
+
 					return nil
 				},
 				OnStop: func(ctx context.Context) error {
 					mu.Lock()
 					stopCalled = true
 					mu.Unlock()
+
 					return nil
 				},
 			})
