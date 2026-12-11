@@ -8,6 +8,7 @@ linters:
     - depguard
     - err113
     - exhaustruct
+    - exhaustruct_v5
     - funlen
     - gochecknoglobals
     - gocognit
@@ -58,6 +59,11 @@ linters:
       - legacy
       - std-error-handling
     rules:
+      # Preserve the existing goroutine and wait-group lifecycle.
+      - linters:
+          - modernize
+        path: (^|/)bo(_test)?\.go$
+        text: "waitgroupgo:"
       - linters:
           - perfsprint
         path: _test\.go
