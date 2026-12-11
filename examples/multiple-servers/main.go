@@ -5,13 +5,13 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/nekomeowww/bo"
 )
 
 func NewServer1() *http.Server {
 	e := echo.New()
-	e.GET("/", func(c echo.Context) error {
+	e.GET("/", func(c *echo.Context) error {
 		return c.String(http.StatusOK, "Hello, World!")
 	})
 
@@ -24,7 +24,7 @@ func NewServer1() *http.Server {
 
 func NewServer2() *http.Server {
 	e := echo.New()
-	e.GET("/", func(c echo.Context) error {
+	e.GET("/", func(c *echo.Context) error {
 		return c.JSON(http.StatusOK, map[string]any{
 			"message": "Hello, World!",
 		})
